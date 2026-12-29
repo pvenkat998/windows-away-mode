@@ -18,13 +18,13 @@ Use Task Scheduler:
 
 1. Create a task and set **Run only when the user is logged on**.
 2. Add a trigger **At log on** for the account that should run the helper.
-3. Add an action with **Program/script** set to `powershell.exe` and these arguments:
+3. Add an action with **Program/script** set to `wscript.exe` and these arguments:
 
    ```text
-   -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\path\AwayMode.ps1"
+   //B //NoLogo "C:\path\RunAwayMode.vbs"
    ```
 
-   Replace `C:\path\AwayMode.ps1` with the full path to the script.
-4. Enable the task. Keep it running for as long as Away Mode is needed.
+   Replace `C:\path\RunAwayMode.vbs` with the full path to the launcher. Keep `AwayMode.ps1` in the same folder.
+4. Enable the task. It stays running while the helper is active.
 
 To stop it, end the task in Task Scheduler; disable the task to prevent it from starting at the next sign-in.
