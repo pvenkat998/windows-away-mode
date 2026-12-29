@@ -8,4 +8,4 @@ scriptPath = files.BuildPath(files.GetParentFolderName(WScript.ScriptFullName), 
 powershellPath = shell.ExpandEnvironmentStrings("%SystemRoot%") & "\System32\WindowsPowerShell\v1.0\powershell.exe"
 command = """" & powershellPath & """ -NoProfile -NonInteractive -ExecutionPolicy Bypass -File """ & scriptPath & """"
 
-shell.Run command, 0, False
+shell.Run command, 0, True
