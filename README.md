@@ -8,14 +8,23 @@ A small PowerShell script that requests Windows Away Mode for background media w
 
 This is **not true S3 sleep**. The PC remains operational and uses power. Away Mode is intended for media recording/distribution workloads; behavior can vary by Windows version, power policy, and hardware, so test it on your system.
 
-## Run
+## Run without a PowerShell window
 
-Open Windows PowerShell in this folder and run:
+Double-click `RunAwayMode.vbs`. It starts `AwayMode.ps1` with the PowerShell window hidden. Keep the helper running before selecting **Start > Power > Sleep**; don't launch multiple copies.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\AwayMode.ps1
-```
+## Start automatically at sign-in
 
-Keep the process running before selecting **Start > Power > Sleep**. Stop the helper with `Ctrl+C` or by closing its PowerShell process. The script clears its execution-state request when it exits normally.
+Use Task Scheduler:
 
-For automatic startup, create a Task Scheduler task triggered **At log on**, configured to **Run only when the user is logged on**, with an action that runs the same command. The helper must remain running for Away Mode to be requested.
+1. Create a task and set **Run only when the user is logged on**.
+2. Add a trigger **At log on** for the account that should run the helper.
+3. Add an action with **Program/script** set to `powershell.exe` and these arguments:
+
+   ```text
+   -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\path\AwayMode.ps1"
+   ```
+
+   Replace `C:\path\AwayMode.ps1` with the full path to the script.
+4. Enable the task. Keep it running for as long as Away Mode is needed.
+
+To stop it, end the task in Task Scheduler; disable the task to prevent it from starting at the next sign-in.
