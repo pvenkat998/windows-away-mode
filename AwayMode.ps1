@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -TypeDefinition @'
 using System.Runtime.InteropServices;
 
-public static class PlexAwayModeNative
+public static class AwayModeNative
 {
     [DllImport("kernel32.dll", SetLastError = true)]
     public static extern uint SetThreadExecutionState(uint flags);
@@ -15,7 +15,7 @@ $executionStateSystemRequired = [uint32]0x00000001
 $executionStateAwayModeRequired = [uint32]0x00000040
 $flags = $executionStateContinuous -bor $executionStateSystemRequired -bor $executionStateAwayModeRequired
 
-if ([PlexAwayModeNative]::SetThreadExecutionState($flags) -eq 0) {
+if ([AwayModeNative]::SetThreadExecutionState($flags) -eq 0) {
     $errorCode = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
     throw "SetThreadExecutionState failed with Win32 error $errorCode."
 }
@@ -26,7 +26,7 @@ try {
     }
 }
 finally {
-    if ([PlexAwayModeNative]::SetThreadExecutionState($executionStateContinuous) -eq 0) {
+    if ([AwayModeNative]::SetThreadExecutionState($executionStateContinuous) -eq 0) {
         $errorCode = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
         Write-Error "Failed to clear Away Mode with Win32 error $errorCode."
     }
